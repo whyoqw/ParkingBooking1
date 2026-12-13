@@ -24,4 +24,6 @@ public partial class LoginWindow : Window
         };
         DataContext = vm;
     }
+
+    private void About_Click(object sender, RoutedEventArgs e) => AboutDialog.Show();
 }

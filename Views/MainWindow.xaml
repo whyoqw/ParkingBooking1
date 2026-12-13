@@ -13,11 +13,12 @@
         <Border DockPanel.Dock="Top" Background="#2D3E50" Padding="14,8">
             <DockPanel>
                 <Button DockPanel.Dock="Right" Content="Выйти" Click="Logout_Click"/>
+                <Button DockPanel.Dock="Right" Content="О программе" Click="About_Click"/>
                 <TextBlock Text="{Binding Greeting}" Foreground="White" FontSize="16" VerticalAlignment="Center"/>
             </DockPanel>
         </Border>
 
-        <TabControl Margin="8">
+        <TabControl x:Name="Tabs" Margin="8">
             <!-- Жилец -->
             <TabItem Header="Забронировать" Visibility="{Binding IsResident, Converter={StaticResource BoolToVis}}">
                 <views:NewBookingView DataContext="{Binding NewBooking}"/>
