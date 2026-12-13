@@ -1,0 +1,42 @@
+<UserControl x:Class="ParkingBooking.Views.ResidentsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="8">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Column="0">
+            <TextBlock Text="Новый жилец" FontSize="16" FontWeight="Bold" Margin="4"/>
+            <TextBlock Text="Логин" Style="{StaticResource Caption}"/>
+            <TextBox Text="{Binding Login, UpdateSourceTrigger=PropertyChanged}"/>
+            <TextBlock Text="Пароль (не менее 4 символов)" Style="{StaticResource Caption}"/>
+            <PasswordBox x:Name="PwdBox"/>
+            <TextBlock Text="ФИО" Style="{StaticResource Caption}"/>
+            <TextBox Text="{Binding FullName, UpdateSourceTrigger=PropertyChanged}"/>
+            <TextBlock Text="Телефон" Style="{StaticResource Caption}"/>
+            <TextBox Text="{Binding Phone, UpdateSourceTrigger=PropertyChanged}"/>
+            <TextBlock Text="Квартира" Style="{StaticResource Caption}"/>
+            <TextBox Text="{Binding Apartment, UpdateSourceTrigger=PropertyChanged}"/>
+            <Button Content="Добавить" Command="{Binding AddCommand}"
+                    CommandParameter="{Binding ElementName=PwdBox}" Margin="4,12,4,4"/>
+        </StackPanel>
+
+        <DockPanel Grid.Column="1">
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                <Button Content="Обновить" Command="{Binding RefreshCommand}"/>
+                <Button Content="Заблокировать / разблокировать" Command="{Binding ToggleActiveCommand}"/>
+            </StackPanel>
+            <DataGrid ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Логин" Binding="{Binding Login}" Width="110"/>
+                    <DataGridTextColumn Header="ФИО" Binding="{Binding FullName}" Width="*"/>
+                    <DataGridTextColumn Header="Кв." Binding="{Binding Apartment}" Width="50"/>
+                    <DataGridTextColumn Header="Телефон" Binding="{Binding Phone}" Width="140"/>
+                    <DataGridTextColumn Header="Статус" Binding="{Binding StatusText}" Width="110"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+    </Grid>
+</UserControl>

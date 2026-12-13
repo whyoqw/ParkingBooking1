@@ -1,0 +1,55 @@
+<UserControl x:Class="ParkingBooking.Views.NewBookingView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="8">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="320"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Column="0">
+            <TextBlock Text="Автомобиль" Style="{StaticResource Caption}"/>
+            <ComboBox ItemsSource="{Binding Vehicles}" SelectedItem="{Binding SelectedVehicle}"
+                      DisplayMemberPath="Display"/>
+
+            <TextBlock Text="Зона" Style="{StaticResource Caption}"/>
+            <ComboBox ItemsSource="{Binding Zones}" SelectedItem="{Binding SelectedZone}"
+                      DisplayMemberPath="Name"/>
+
+            <TextBlock Text="Начало" Style="{StaticResource Caption}"/>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="80"/>
+                </Grid.ColumnDefinitions>
+                <DatePicker Grid.Column="0" SelectedDate="{Binding StartDate}"/>
+                <TextBox Grid.Column="1" Text="{Binding StartTimeText, UpdateSourceTrigger=PropertyChanged}"/>
+            </Grid>
+
+            <TextBlock Text="Окончание" Style="{StaticResource Caption}"/>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="80"/>
+                </Grid.ColumnDefinitions>
+                <DatePicker Grid.Column="0" SelectedDate="{Binding EndDate}"/>
+                <TextBox Grid.Column="1" Text="{Binding EndTimeText, UpdateSourceTrigger=PropertyChanged}"/>
+            </Grid>
+
+            <Button Content="Найти свободные места" Command="{Binding FindCommand}" Margin="4,12,4,4"/>
+            <TextBlock Text="{Binding Message}" Margin="6,2" TextWrapping="Wrap" Foreground="DimGray"/>
+
+            <TextBlock Text="{Binding Estimate}" FontWeight="SemiBold" Margin="6,12,6,2"/>
+            <Button Content="Забронировать выбранное место" Command="{Binding BookCommand}"/>
+        </StackPanel>
+
+        <DataGrid Grid.Column="1" ItemsSource="{Binding FreeSpots}" SelectedItem="{Binding SelectedSpot}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Зона" Binding="{Binding ZoneName}" Width="*"/>
+                <DataGridTextColumn Header="Место" Binding="{Binding SpotNumber}" Width="80"/>
+                <DataGridTextColumn Header="Тип" Binding="{Binding TypeText}" Width="140"/>
+                <DataGridTextColumn Header="Цена, ₽/час" Binding="{Binding PricePerHour, StringFormat={}{0:N2}}" Width="110"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

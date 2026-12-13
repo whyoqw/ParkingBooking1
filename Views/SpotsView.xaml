@@ -1,0 +1,50 @@
+<UserControl x:Class="ParkingBooking.Views.SpotsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="8">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="320"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock Text="Новое место" FontSize="16" FontWeight="Bold" Margin="4"/>
+                <TextBlock Text="Зона" Style="{StaticResource Caption}"/>
+                <ComboBox ItemsSource="{Binding Zones}" SelectedItem="{Binding SelectedZone}" DisplayMemberPath="Name"/>
+                <TextBlock Text="Номер места" Style="{StaticResource Caption}"/>
+                <TextBox Text="{Binding Number, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBlock Text="Тип" Style="{StaticResource Caption}"/>
+                <ComboBox ItemsSource="{Binding Types}" SelectedValue="{Binding SelectedType}"
+                          SelectedValuePath="Value" DisplayMemberPath="Text"/>
+                <TextBlock Text="Цена, ₽/час" Style="{StaticResource Caption}"/>
+                <TextBox Text="{Binding PriceText, UpdateSourceTrigger=PropertyChanged}"/>
+                <Button Content="Добавить место" Command="{Binding AddSpotCommand}" Margin="4,10,4,4"/>
+
+                <Separator Margin="0,10"/>
+                <TextBlock Text="Выбранное место" FontSize="16" FontWeight="Bold" Margin="4"/>
+                <Button Content="Применить цену из поля выше" Command="{Binding SetPriceCommand}"/>
+                <Button Content="Включить / отключить" Command="{Binding ToggleActiveCommand}"/>
+
+                <Separator Margin="0,10"/>
+                <TextBlock Text="Новая зона" FontSize="16" FontWeight="Bold" Margin="4"/>
+                <TextBox Text="{Binding NewZoneName, UpdateSourceTrigger=PropertyChanged}" ToolTip="Название"/>
+                <TextBox Text="{Binding NewZoneDescription, UpdateSourceTrigger=PropertyChanged}" ToolTip="Описание"/>
+                <Button Content="Добавить зону" Command="{Binding AddZoneCommand}"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <DockPanel Grid.Column="1">
+            <Button DockPanel.Dock="Top" Content="Обновить" Command="{Binding RefreshCommand}" HorizontalAlignment="Left"/>
+            <DataGrid ItemsSource="{Binding Spots}" SelectedItem="{Binding Selected}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Зона" Binding="{Binding ZoneName}" Width="*"/>
+                    <DataGridTextColumn Header="Место" Binding="{Binding SpotNumber}" Width="80"/>
+                    <DataGridTextColumn Header="Тип" Binding="{Binding TypeText}" Width="140"/>
+                    <DataGridTextColumn Header="Цена, ₽/час" Binding="{Binding PricePerHour, StringFormat={}{0:N2}}" Width="100"/>
+                    <DataGridTextColumn Header="Статус" Binding="{Binding ActiveText}" Width="100"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+    </Grid>
+</UserControl>

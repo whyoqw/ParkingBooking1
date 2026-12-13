@@ -1,0 +1,24 @@
+<Window x:Class="ParkingBooking.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Парковка ЖК — вход" Width="380" Height="400"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+    <StackPanel Margin="30,24" VerticalAlignment="Center">
+        <TextBlock Text="🅿 Парковка ЖК" FontSize="26" FontWeight="Bold" HorizontalAlignment="Center"/>
+        <TextBlock Text="Бронирование парковочных мест" Foreground="Gray" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+        <TextBlock Text="Логин" Style="{StaticResource Caption}"/>
+        <TextBox Text="{Binding Login, UpdateSourceTrigger=PropertyChanged}"/>
+
+        <TextBlock Text="Пароль" Style="{StaticResource Caption}"/>
+        <PasswordBox x:Name="PwdBox"/>
+
+        <TextBlock Text="{Binding Error}" Foreground="Firebrick" TextWrapping="Wrap" Margin="4,8"/>
+
+        <Button Content="Войти" IsDefault="True" Command="{Binding LoginCommand}"
+                CommandParameter="{Binding ElementName=PwdBox}"/>
+
+        <TextBlock Foreground="Gray" FontSize="11" TextWrapping="Wrap" Margin="4,16,4,0"
+                   Text="Тестовые учётные записи:&#x0A;администратор — admin / admin123&#x0A;жилец — ivanov / user123"/>
+    </StackPanel>
+</Window>
